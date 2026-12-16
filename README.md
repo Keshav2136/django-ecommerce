@@ -1,64 +1,42 @@
-# Django Ecommerce
+# E-commerce Web App (Django)
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) ![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white)
+Python 3.12 / Django 5.1 storefront with server-rendered templates and
+SQLite. Browse and search products by category, add to a session cart,
+check out, and get an order confirmation. Prices are `Decimal` (never
+float), order items snapshot the purchase price, and checkout locks rows
+inside one transaction so stock cannot be oversold.
 
-An ecommerce web application built with Django — product catalog, cart, and order workflows powered by Django's ORM, admin, and templating.
+## Pages
+- `GET /` product list, with `?q=keyboard&category=gadgets` search/filter
+- `GET /product/<slug>/` product detail + add to cart
+- `GET /cart/` cart with quantity update (0 removes an item)
+- `GET|POST /checkout/` checkout form, creates the order
+- `GET /order/<id>/` order confirmation
+- `GET /healthz` health check, `GET /admin/` Django admin
 
-## 🛠️ Tech Stack
-- Python
-- Django
-- HTML / CSS
-- SQLite (default) or the database configured in `settings.py`
-
-## 📦 Project Archive
-The full source code is provided in `django-ecommerce.zip` in this repository. Download and unzip it to explore or run the project.
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Python 3.10 or newer
-- pip
-
-### 1. Unzip the project
-```bash
-unzip django-ecommerce.zip
+## Run
+```sh
 cd django-ecommerce
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python manage.py migrate
+.venv/bin/python manage.py seed_demo
+.venv/bin/python manage.py runserver 127.0.0.1:8002
 ```
-If the extracted folder has a different name, `cd` into that folder (the one containing `manage.py`).
+Then open http://127.0.0.1:8002/ in a browser.
+Optional admin user: `.venv/bin/python manage.py createsuperuser`,
+then manage products and orders at http://127.0.0.1:8002/admin/
 
-### 2. Create a virtual environment and install dependencies
-```bash
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
+## Test
+```sh
+.venv/bin/python manage.py test
 ```
-On Windows, activate with `venv\Scripts\activate`. If there is no `requirements.txt`, install Django directly: `pip install django`.
+7 tests: catalog/search, inactive product 404, cart total, checkout
+order + stock decrement, oversell rejection, idempotent seeding.
 
-### 3. Apply migrations
-```bash
-python manage.py migrate
-```
-
-### 4. Run tests
-```bash
-python manage.py test
-```
-
-### 5. Run the development server
-```bash
-python manage.py runserver
-```
-
-### 6. Port
-The development server runs on port **8000** by default:
-
-```
-http://127.0.0.1:8000/
-```
-To use a different port, pass it explicitly, for example `python manage.py runserver 8080`.
-
-## 👤 Author
-**Keshav Sharma** — Software Engineer
-- GitHub: https://github.com/Keshav2136
-- Portfolio: https://developer.fluxiondynamic.com
-- LinkedIn: https://www.linkedin.com/in/keshav2136
+## Honest limits
+Starter-grade: guest checkout only (no customer accounts), no payments
+(order is "placed", nothing is charged), no shipping/tax/discounts,
+SQLite, product images not included. Dev settings only: set
+`DJANGO_SECRET_KEY`, `DJANGO_DEBUG=0`, and real `ALLOWED_HOSTS` before
+any deployment. Next: user auth, payments, PostgreSQL, order emails, CI.
