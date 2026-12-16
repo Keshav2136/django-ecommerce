@@ -1,0 +1,29 @@
+{% extends "shop/base.html" %}
+{% block title %}Cart - Django Shop{% endblock %}
+{% block content %}
+<h1>Your cart</h1>
+{% if lines %}
+<table>
+  <tr><th>Product</th><th>Unit price</th><th>Quantity</th><th>Line total</th></tr>
+  {% for product, qty, line_total in lines %}
+  <tr>
+    <td><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></td>
+    <td>Rs. {{ product.price }}</td>
+    <td>
+      <form method="post" action="{% url 'shop:cart_update' product.pk %}" class="inline">
+        {% csrf_token %}
+        <input type="number" name="quantity" value="{{ qty }}" min="0">
+        <button type="submit">Update</button>
+      </form>
+    </td>
+    <td>Rs. {{ line_total }}</td>
+  </tr>
+  {% endfor %}
+  <tr><td colspan="3"><strong>Total</strong></td><td><strong>Rs. {{ total }}</strong></td></tr>
+</table>
+<p class="muted">Set quantity to 0 to remove an item.</p>
+<a class="btn" href="{% url 'shop:checkout' %}">Checkout</a>
+{% else %}
+<p>Your cart is empty. <a href="{% url 'shop:product_list' %}">Browse products</a></p>
+{% endif %}
+{% endblock %}

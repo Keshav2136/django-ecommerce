@@ -1,0 +1,20 @@
+{% extends "shop/base.html" %}
+{% block title %}Order #{{ order.pk }} - Django Shop{% endblock %}
+{% block content %}
+<h1>Order #{{ order.pk }}</h1>
+<p>Status: {{ order.get_status_display }} &middot; {{ order.created_at }}</p>
+<p>{{ order.customer_name }} ({{ order.email }})<br>{{ order.address|linebreaksbr }}</p>
+<table>
+  <tr><th>Item</th><th>Unit price</th><th>Qty</th><th>Line total</th></tr>
+  {% for item in order.items.all %}
+  <tr>
+    <td>{{ item.product.name }}</td>
+    <td>Rs. {{ item.unit_price }}</td>
+    <td>{{ item.quantity }}</td>
+    <td>Rs. {{ item.line_total }}</td>
+  </tr>
+  {% endfor %}
+  <tr><td colspan="3"><strong>Total</strong></td><td><strong>Rs. {{ order.total }}</strong></td></tr>
+</table>
+<p><a href="{% url 'shop:product_list' %}">Continue shopping</a></p>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "shop/base.html" %}
+{% block title %}{{ product.name }} - Django Shop{% endblock %}
+{% block content %}
+<p class="muted">{{ product.category.name }}</p>
+<h1>{{ product.name }}</h1>
+<p>{{ product.description }}</p>
+<p class="price">Rs. {{ product.price }}</p>
+<p class="muted">{% if product.in_stock %}{{ product.stock }} in stock{% else %}Out of stock{% endif %}</p>
+{% if product.in_stock %}
+<form method="post" action="{% url 'shop:cart_add' product.pk %}" class="inline">
+  {% csrf_token %}
+  <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}">
+  <button type="submit">Add to cart</button>
+</form>
+{% endif %}
+<p><a href="{% url 'shop:product_list' %}">Back to products</a></p>
+{% endblock %}

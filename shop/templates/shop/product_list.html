@@ -1,0 +1,29 @@
+{% extends "shop/base.html" %}
+{% block title %}Products - Django Shop{% endblock %}
+{% block content %}
+<h1>Products</h1>
+<form method="get">
+  <input type="search" name="q" value="{{ query }}" placeholder="Search products" style="width:auto">
+  <select name="category" style="width:auto">
+    <option value="">All categories</option>
+    {% for category in categories %}
+      <option value="{{ category.slug }}" {% if category.slug == category_slug %}selected{% endif %}>
+        {{ category.name }}
+      </option>
+    {% endfor %}
+  </select>
+  <button type="submit">Filter</button>
+</form>
+<div class="grid">
+  {% for product in products %}
+    <div class="card">
+      <p class="muted">{{ product.category.name }}</p>
+      <h2><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h2>
+      <p class="price">Rs. {{ product.price }}</p>
+      <p class="muted">{% if product.in_stock %}{{ product.stock }} in stock{% else %}Out of stock{% endif %}</p>
+    </div>
+  {% empty %}
+    <p>No products found. Run <code>python manage.py seed_demo</code> for demo data.</p>
+  {% endfor %}
+</div>
+{% endblock %}

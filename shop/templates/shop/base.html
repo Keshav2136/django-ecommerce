@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Shop{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; color: #1c1c1c; }
+    header { display: flex; justify-content: space-between; padding: 1rem 2rem; background: #14342b; }
+    header a { color: #fff; text-decoration: none; font-weight: 600; }
+    main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; }
+    .price { font-weight: 700; }
+    .muted { color: #666; }
+    .msg { padding: .6rem 1rem; border-radius: 6px; background: #e7f4ec; margin-bottom: .5rem; }
+    .msg.error { background: #fbe7e7; }
+    button, .btn { background: #14342b; color: #fff; border: 0; padding: .5rem 1rem;
+      border-radius: 6px; cursor: pointer; text-decoration: none; display: inline-block; }
+    table { width: 100%; border-collapse: collapse; }
+    td, th { padding: .5rem; border-bottom: 1px solid #eee; text-align: left; }
+    input, textarea, select { padding: .45rem; margin: .25rem 0 .75rem; width: 100%; box-sizing: border-box; }
+    form.inline input { width: 4.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="{% url 'shop:product_list' %}">Django Shop</a>
+    <a href="{% url 'shop:cart_detail' %}">Cart ({{ cart_count }})</a>
+  </header>
+  <main>
+    {% for message in messages %}
+      <div class="msg {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
